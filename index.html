@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Sam!</title>
+    <!-- Preconnect to speed up font loading -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CORE STYLES (Replacing Tailwind for speed) */
+        :root { --bg-dark: #0c0a09; --primary-gradient: linear-gradient(135deg, #ff3366 0%, #ff0033 100%); }
+        body { 
+            margin: 0; padding: 0; background-color: var(--bg-dark); color: #f8fafc; 
+            font-family: 'Plus Jakarta Sans', sans-serif; overflow: hidden; height: 100vh;
+            display: flex; align-items: center; justify-content: center;
+        }
+        h1, h2, .serif { font-family: 'Playfair Display', serif; }
+        
+        /* Aurora Background */
+        .aurora-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -2; background: radial-gradient(circle at 50% 50%, #1a1a1a 0%, #0c0a09 100%); overflow: hidden; }
+        .aurora-blob { position: absolute; width: 800px; height: 800px; filter: blur(100px); border-radius: 50%; opacity: 0.3; mix-blend-mode: screen; animation: move 20s infinite alternate; }
+        .blob-1 { background: hsla(333, 70%, 55%, 0.4); top: -10%; left: -10%; }
+        .blob-2 { background: hsla(282, 82%, 54%, 0.3); bottom: -10%; right: -10%; animation-delay: -5s; }
+        @keyframes move { from { transform: translate(0, 0) scale(1); } to { transform: translate(100px, 50px) scale(1.1); } }
+
+        /* Layout & UI */
+        main { position: relative; z-index: 10; width: 100%; max-width: 600px; padding: 20px; text-align: center; }
+        .glass-card { background: rgba(15, 12, 12, 0.7); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 24px; padding: 2rem; margin-bottom: 1.5rem; }
+        .text-gradient { background: linear-gradient(to right, #ffffff, #fecdd3, #fda4af); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        
+        .progress-container { position: fixed; top: 2rem; left: 50%; transform: translateX(-50%); width: 200px; height: 4px; background: rgba(255, 255, 255, 0.1); border-radius: 10px; z-index: 100; }
+        #progress { height: 100%; width: 20%; background: var(--primary-gradient); border-radius: 10px; transition: width 0.6s ease; }
+        
+        .btn-primary { 
+            background: var(--primary-gradient); padding: 1rem 2.5rem; border-radius: 50px; 
+            font-weight: 600; color: white; border: none; cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 10px 20px -5px rgba(255, 51, 102, 0.4);
+        }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 30px -5px rgba(255, 51, 102, 0.6); }
+        
+        .step { display: none; opacity: 0; flex-direction: column; align-items: center; }
+        .step.active { display: flex; opacity: 1; }
+        
+        .bento-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2rem; }
+        .col-span-2 { grid-column: span 2; }
+        .wish-item { display: flex; align-items: flex-start; gap: 12px; text-align: left; font-size: 0.9rem; margin-bottom: 1rem; }
+        
+        #three-canvas { position: fixed; top: 0; left: 0; z-index: -1; pointer-events: none; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <div class="aurora-container">
+        <div class="aurora-blob blob-1"></div>
+        <div class="aurora-blob blob-2"></div>
+    </div>
+    <canvas id="three-canvas"></canvas>
+    <div class="progress-container"><div id="progress"></div></div>
+
+    <main>
+        <section id="step1" class="step active">
+            <div style="font-size: 4rem; margin-bottom: 1rem;">❤️</div>
+            <h1 class="text-gradient" style="font-size: 3.5rem; margin-bottom: 1rem;">Hello, Sam.</h1>
+            <p style="color: #cbd5e1; margin-bottom: 2rem;">On this special day, I wanted to create a small piece of magic just for you.</p>
+            <button onclick="nextStep(2)" class="btn-primary">Unwrap My Feelings</button>
+        </section>
+
+        <section id="step2" class="step">
+            <div style="font-size: 4rem; margin-bottom: 1rem;">🎉</div>
+            <h2 class="text-gradient" style="font-size: 2rem; margin-bottom: 1rem;">Happy Birthday to the Pagal Sam I Somehow Didn't Block!</h2>
+            <p style="color: #cbd5e1; margin-bottom: 2rem;">It's been two incredible years, and every memory we've made is special to me.</p>
+            <button onclick="nextStep(3)" class="btn-primary">Discover More...</button>
+        </section>
+
+        <section id="step3" class="step">
+            <h2 class="text-gradient" style="font-size: 2rem; margin-bottom: 1.5rem;">Countless Reasons Why I Adore You 💛</h2>
+            <div class="bento-grid">
+                <div class="glass-card col-span-2" style="padding: 1.5rem;">
+                    <h3 style="color: #f472b6; margin-bottom: 0.5rem;">✨ Your Support</h3>
+                    <p style="color: #cbd5e1; font-size: 0.85rem;">You always stand by me, no matter what. Your encouragement means everything.</p>
+                </div>
+                <div class="glass-card" style="padding: 1.5rem;">
+                    <h3 style="color: #c084fc; margin-bottom: 0.5rem;">🌸 Soul</h3>
+                    <p style="color: #cbd5e1; font-size: 0.85rem;">Your kindness makes everyone feel valued.</p>
+                </div>
+                <div class="glass-card" style="padding: 1.5rem;">
+                    <h3 style="color: #60a5fa; margin-bottom: 0.5rem;">🤗 Comfort</h3>
+                    <p style="color: #cbd5e1; font-size: 0.85rem;">I can be completely myself with you.</p>
+                </div>
+            </div>
+            <button onclick="nextStep(4)" class="btn-primary">Our Journey?</button>
+        </section>
+
+        <section id="step4" class="step">
+            <h2 class="text-gradient" style="font-size: 2.2rem; margin-bottom: 1.5rem;">🌟 My Wishes...</h2>
+            <div class="glass-card">
+                <div class="wish-item"><span>💸</span><p>May you earn lots of money and achieve great success.</p></div>
+                <div class="wish-item"><span>📚</span><p>May you score excellent marks and make yourself proud.</p></div>
+                <div class="wish-item"><span>🎯</span><p>May you clear the GATE exam with flying colors.</p></div>
+                <div class="wish-item"><span>🎮</span><p>May you buy your dream gaming setup very soon.</p></div>
+                <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 1rem 0;">
+                <p style="color: #f9a8d4; font-weight: 600;">Always stay happy and healthy.</p>
+            </div>
+            <button onclick="nextStep(5)" class="btn-primary">One Final Thought...</button>
+        </section>
+
+        <section id="step5" class="step">
+            <div style="font-size: 4rem; margin-bottom: 1rem;">🎂</div>
+            <h2 class="text-gradient" style="font-size: 2.2rem; margin-bottom: 1rem;">My Deepest Wish</h2>
+            <p style="color: #cbd5e1; margin-bottom: 2rem;">May this year be filled with boundless joy and the realization of every dream.</p>
+            <div id="final-message" class="hidden" style="font-size: 1.8rem; color: #f472b6; margin-bottom: 2rem; font-weight: bold;">Happy Birthday, My Paglu Sam! ❤️</div>
+            <button id="celebrate-btn" onclick="celebrate()" class="btn-primary">Let's Celebrate!</button>
+        </section>
+    </main>
+
+    <!-- Load Scripts at the end to prevent render blocking -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        // STEP NAVIGATION
+        let currentStep = 1;
+        function nextStep(step) {
+            gsap.to(`#step${currentStep}`, { opacity: 0, y: -20, duration: 0.4, onComplete: () => {
+                document.getElementById(`step${currentStep}`).classList.remove('active');
+                const nextEl = document.getElementById(`step${step}`);
+                nextEl.classList.add('active');
+                gsap.fromTo(nextEl, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5 });
+                currentStep = step;
+                document.getElementById('progress').style.width = `${(step / 5) * 100}%`;
+            }});
+        }
+
+        function celebrate() {
+            const btn = document.getElementById('celebrate-btn');
+            gsap.to(btn, { opacity: 0, scale: 0.8, duration: 0.3, onComplete: () => {
+                btn.style.display = 'none';
+                const msg = document.getElementById('final-message');
+                msg.classList.remove('hidden');
+                gsap.from(msg, { opacity: 0, y: 20, duration: 1 });
+            }});
+            
+            const end = Date.now() + 5000;
+            (function frame() {
+                confetti({ particleCount: 3, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#ff3366', '#ffffff'] });
+                confetti({ particleCount: 3, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#ff3366', '#ffffff'] });
+                if (Date.now() < end) requestAnimationFrame(frame);
+            }());
+        }
+
+        // DEFERRED THREE.JS INITIALIZATION
+        window.addEventListener('load', () => {
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('three-canvas'), alpha: true, antialias: false }); // antialias false for speed
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+            const hearts = [];
+            const heartShape = new THREE.Shape();
+            heartShape.moveTo(25, 25); 
+            heartShape.bezierCurveTo(25, 25, 20, 0, 0, 0); 
+            heartShape.bezierCurveTo(-30, 0, -30, 35, -30, 35);
+            heartShape.bezierCurveTo(-30, 55, -10, 77, 25, 95);
+            heartShape.bezierCurveTo(60, 77, 80, 55, 80, 35);
+            heartShape.bezierCurveTo(80, 35, 80, 0, 50, 0);
+            heartShape.bezierCurveTo(35, 0, 25, 25, 25, 25);
+
+            const geometry = new THREE.ExtrudeGeometry(heartShape, { depth: 2, bevelEnabled: true, bevelSize: 1, bevelThickness: 1 });
+            geometry.scale(0.008, 0.008, 0.008); 
+            geometry.rotateZ(Math.PI);
+
+            for (let i = 0; i < 15; i++) { // Reduced count for performance
+                const material = new THREE.MeshPhongMaterial({ color: new THREE.Color(`hsl(${Math.random() * 20 + 340}, 80%, 60%)`) });
+                const heart = new THREE.Mesh(geometry, material);
+                heart.position.set((Math.random() - 0.5) * 10, (Math.random() - 0.5) * 10, (Math.random() - 0.5) * 5);
+                heart.userData = { speed: Math.random() * 0.01 + 0.005 };
+                scene.add(heart);
+                hearts.push(heart);
+            }
+
+            scene.add(new THREE.PointLight(0xffffff, 1, 100), new THREE.AmbientLight(0xffffff, 0.5));
+            camera.position.z = 5;
+
+            function animate() {
+                requestAnimationFrame(animate);
+                hearts.forEach(h => {
+                    h.rotation.y += h.userData.speed;
+                    h.position.y += Math.sin(Date.now() * 0.001 + h.position.x) * 0.002;
+                });
+                renderer.render(scene, camera);
+            }
+            animate();
+
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        });
+    </script>
+</body>
+</html>
